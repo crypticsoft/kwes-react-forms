@@ -147,7 +147,7 @@ jsdom implements constraint validation, so native `required`/`minLength`/`type=e
      data-presets='[{"source":"pricing-page"}]'></div>
 <script src="/node_modules/dynamic-forms/dist/standalone/dynamic-forms.js" defer></script>
 ```
-Fetches the JSON config, validates it, mounts the form. Loader forms submit natively to `data-action` (no `onSubmit` function can be attached from HTML). `dist/standalone/dynamic-forms.js` is self-contained (React, zod/mini and the CSS are inside; no bundler, import map or `<link>`). `window.DynamicForms.mountForms(root)` mounts forms added later. Its Tailwind preflight resets apply page-wide. Bundler users can import `dynamic-forms/loader` instead (bare imports, separate CSS).
+Fetches the JSON config, validates it, mounts the form. Loader forms submit natively to `data-action` (no `onSubmit` function can be attached from HTML). `dist/standalone/dynamic-forms.js` is self-contained (React, zod/mini and the CSS are inside; no bundler, import map or `<link>`). `window.DynamicForms.mountForms(root)` mounts forms added later. Its Tailwind preflight resets apply page-wide. Bundler users can `import 'dynamic-forms/loader'` instead (≈7 kB, auto-mounts; `import { mountForms } from 'dynamic-forms/loader'` is typed): React, react-dom and zod are shared with the app and the styles come from the app's Tailwind (`@source` line), so it injects no CSS.
 
 ## Checklist before finishing
 

@@ -21,7 +21,8 @@ export default defineConfig({
     rolldownOptions: {
       // keep the entry's named exports (app builds drop them by default)
       preserveEntrySignatures: 'strict',
-      external: ['react', 'react/jsx-runtime', 'react-dom', /^zod(\/.*)?$/],
+      // every subpath too (react/jsx-runtime, react-dom/client, zod/mini): a bundled second copy of React DOM would clash with the app's
+      external: [/^react(\/.*)?$/, /^react-dom(\/.*)?$/, /^zod(\/.*)?$/],
       input: {
         index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
         loader: fileURLToPath(new URL('./src/lib/loader.tsx', import.meta.url)),

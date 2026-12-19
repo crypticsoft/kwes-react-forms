@@ -6,7 +6,7 @@ Guidance for coding agents working **on this repository**. If you are *using* th
 A React 19 form library: JSON/TS config → Tailwind-styled form using **native HTML validation**, an optional **Standard Schema** (`schema` prop), plain hooks and `FormData`. No form-state library (react-hook-form, TanStack Form…), by decision: a TanStack spike was ~25× larger (25.6 kB vs 1.1 kB gzip) and fought native validation. Do not add one without asking. User-supplied schemas go through the Standard Schema interface only (no schema library is imported for them). **Zod (`zod/mini`) is used internally, only to validate form configs**, and is a runtime dependency (external in the build).
 
 ## Commands
-- `npm run check`: typecheck + lint (Oxlint) + tests + build + `verify-dist` (imports the built `dist/index.js` and fails if any export promised by `index.d.ts` is missing at runtime, and runs the standalone bundle in jsdom). Must pass before you finish.
+- `npm run check`: typecheck + lint (Oxlint) + tests + build + `verify-dist` (imports the built `dist/index.js` and fails if any export promised by `index.d.ts` is missing at runtime, checks that `entry-loader.js` keeps `react`/`react-dom`/`zod` external, and runs the standalone bundle in jsdom). Must pass before you finish.
 - `npm test` (watch), `npm run test:no-watch`, `npm run typecheck`, `npm run lint`, `npm run storybook`.
 - Node ≥ 22.12. TypeScript 7 (native). Vite 8, Vitest 5. Install with plain `npm install` (no `--legacy-peer-deps`).
 - ESLint is intentionally absent: `typescript-eslint` doesn't support TS 7 yet. Use Oxlint.
@@ -40,5 +40,5 @@ Prefer documenting a **custom field via the registry** over adding a built-in wh
 ## Gotchas
 - `pattern` is compiled with the `v` flag by browsers: unescaped `(`/`)` in a character class makes it silently invalid. `validateConfig` checks this.
 - `dist/` is tracked in git and rebuilt by `npm run build` (also run by `prepare` on git-dependency installs). Review that diff.
-- `zod/mini` and `zod` must stay external in `vite.config.js` so consumers dedupe them.
+- `react`, `react-dom` (incl. `react-dom/client`) and `zod` (incl. subpaths) must stay external in `vite.config.js` (regexes, not exact strings): an exact-string `'react-dom'` once let `react-dom/client` get bundled into `entry-loader.js` (213 kB, a second React DOM). `verify-dist` guards this.
 - Lockfile hygiene: if `npm audit` lists paths outside the repo, the lockfile has phantom entries. Regenerate it.
