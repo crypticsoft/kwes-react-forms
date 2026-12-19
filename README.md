@@ -253,20 +253,56 @@ For editors and tools there is a JSON Schema at `schema/form-config.schema.json`
 
 The JSON Schema covers built-in types only; the TypeScript validator also understands registered custom types.
 
-## Script-tag loader
+## Script-tag loader (no bundler)
 
-For pages without a React app:
+For pages without a build step, use the **self-contained bundle**: React, `react-dom`, `zod/mini` and the Tailwind CSS are all inside one file (~280 kB, ~88 kB gzip). No import map, no `<link>`.
 
 ```html
-<script type="module" src="/node_modules/dynamic-forms/dist/entry-loader.js"></script>
-
 <div data-form-id="contact"
      data-location="/forms/contact.json"
      data-action="/api/contact"
      data-presets='[{"source":"pricing-page"}]'></div>
+
+<script src="/node_modules/dynamic-forms/dist/standalone/dynamic-forms.js" defer></script>
 ```
 
-It fetches the config, validates it, and mounts the form. Loader forms submit natively to `data-action`. The module imports `react`, `react-dom` and `zod/mini` as bare specifiers, so load it through a bundler or add an import map for them. The form styles are emitted as `dist/assets/*.css`: link that file too. A fully self-contained script bundle is not provided yet. `data-allow-html="true"` renders the config's `disclaimer` as HTML; only enable it for configs you control.
+It fetches the config, validates it (a bad config renders the error list in place of the form), applies presets and mounts the form into every `[data-form-id]` element. Loader forms submit natively to `data-action` after validation. `data-allow-html="true"` renders the config's `disclaimer` as HTML; only enable it for configs you control.
+
+Forms added later (e.g. after an AJAX navigation) can be mounted explicitly:
+
+```js
+window.DynamicForms.mountForms(document.querySelector('#new-content')); // returns how many it mounted
+```
+
+The styles are injected as one `<style data-dynamic-forms>` tag and the page's own CSS keeps working, but Tailwind's preflight reset (`box-sizing`, `margin: 0`, …) in that tag applies page-wide. If that matters, use the module loader below, which uses your own Tailwind.
+
+## Module loader (with a bundler)
+
+If your app already has a bundler, use the **module loader** instead of the standalone script. It is the same mount logic (`[data-form-id]` elements, `data-*` options, native submit to `data-action`) but tiny (~7 kB): `react`, `react-dom/client` and `zod/mini` are imports that **your bundler resolves**, so there is exactly one copy of React on the page and it uses your React version.
+
+```ts
+import 'dynamic-forms/loader';                      // side effect: mounts every [data-form-id] on DOMContentLoaded (or right away if the DOM is ready)
+// or, to mount forms added later:
+import { mountForms } from 'dynamic-forms/loader';  // typed: (root?: ParentNode) => number
+mountForms(document.querySelector('#new-content')!);
+```
+
+```html
+<div data-form-id="contact" data-location="/forms/contact.json" data-action="/api/contact"></div>
+```
+
+- **Styles come from your Tailwind**, not from the loader: add the `@source '../node_modules/dynamic-forms/dist';` line from [Tailwind setup](#tailwind-setup) and the utilities used by the form are generated with the rest of your CSS (and honour your theme and preflight). The module loader injects no CSS and ships no stylesheet you need to link.
+- **Requirements:** React 18+ (React 19 recommended), `zod` >= 4 (installed with the package), a bundler that resolves bare imports (Vite, webpack, esbuild, Next.js…).
+- Without a bundler, use the standalone script above. With a bundler **and** React components, prefer `<Form>` directly. The loader is for mounting forms from server-rendered or CMS-authored HTML.
+
+| | Standalone script | Module loader |
+|---|---|---|
+| Entry | `dynamic-forms/standalone` | `dynamic-forms/loader` |
+| Needs a bundler | no | yes |
+| Size | ~284 kB (~88 kB gzip), everything inside | ~7 kB, React/zod shared with your app |
+| CSS | injected `<style>`, includes Tailwind preflight (page-wide) | your Tailwind |
+| React version | bundled 19 | yours (18+) |
+| Global | `window.DynamicForms.mountForms` | `import { mountForms }` |
 
 ## Migrating from the kwesforms version
 
