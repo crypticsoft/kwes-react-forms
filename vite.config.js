@@ -19,12 +19,14 @@ export default defineConfig({
   build: {
     // minified by Vite's default minifier; no separate terser plugin needed
     rolldownOptions: {
+      // keep the entry's named exports (app builds drop them by default)
+      preserveEntrySignatures: 'strict',
       external: ['react', 'react/jsx-runtime', 'react-dom', /^zod(\/.*)?$/],
       input: {
-        form: fileURLToPath(new URL('./src/components/Form.tsx', import.meta.url)),
+        index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
         loader: fileURLToPath(new URL('./src/lib/loader.tsx', import.meta.url)),
       },
-      output: { format: 'esm', dir: 'dist', entryFileNames: 'entry-[name].js' },
+      output: { format: 'esm', dir: 'dist', entryFileNames: (chunk) => (chunk.name === 'loader' ? 'entry-loader.js' : '[name].js') },
     },
   },
 

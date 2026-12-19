@@ -6,7 +6,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/entry-form.js"
+      "import": "./dist/index.js"
     },
     "./loader": "./dist/entry-loader.js",
     "./types": {
@@ -36,9 +36,10 @@
     "chromatic": "chromatic --exit-zero-on-changes",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
-    "check": "npm run typecheck && npm run lint && vitest run && npm run build",
+    "check": "npm run typecheck && npm run lint && vitest run && npm run build && npm run verify-dist",
     "build:schema": "UPDATE_SCHEMA=1 vitest run src/helpers/__tests__/jsonSchema.test.ts",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "verify-dist": "node scripts/verify-dist.mjs"
   },
   "browserslist": {
     "production": [
