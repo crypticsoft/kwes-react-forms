@@ -8,6 +8,7 @@
 - [Example config](_examples/contact.json) and [its Zod schema](_examples/contact.schema.ts): native constraints plus cross-field rules and typed output
 
 ## Reference
+- [Self-contained script-tag bundle](vite.standalone.config.js): `dist/standalone/dynamic-forms.js`, React + zod + CSS in one file; see README → Script-tag loader
 - [JSON Schema for form configs](schema/form-config.schema.json): generated from the Zod schema; editor autocomplete and machine validation (`$schema`)
 - [Config types](src/types.ts): `FormConfig`, field interfaces, `CustomFields` augmentation point
 - [Config schema (Zod)](src/helpers/configSchema.ts) and [validator](src/helpers/validateConfig.ts): `validateConfig`, `assertValidConfig`, `configSchema`

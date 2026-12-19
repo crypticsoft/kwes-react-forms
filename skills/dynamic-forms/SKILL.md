@@ -143,11 +143,11 @@ jsdom implements constraint validation, so native `required`/`minLength`/`type=e
 ## 8. Loader (no React app): script tag
 
 ```html
-<script type="module" src="/node_modules/dynamic-forms/dist/entry-loader.js"></script>
 <div data-form-id="contact" data-location="/forms/contact.json" data-action="/api/contact"
-     data-presets='[{"source":"pricing-page"}]' data-allow-html="false"></div>
+     data-presets='[{"source":"pricing-page"}]'></div>
+<script src="/node_modules/dynamic-forms/dist/standalone/dynamic-forms.js" defer></script>
 ```
-Fetches the JSON config, validates it, mounts the form. Loader forms submit natively to `data-action` (no `onSubmit` function can be attached from HTML). The module has bare imports (`react`, `react-dom`, `zod/mini`): serve it through a bundler or an import map, and link `dist/assets/*.css`.
+Fetches the JSON config, validates it, mounts the form. Loader forms submit natively to `data-action` (no `onSubmit` function can be attached from HTML). `dist/standalone/dynamic-forms.js` is self-contained (React, zod/mini and the CSS are inside; no bundler, import map or `<link>`). `window.DynamicForms.mountForms(root)` mounts forms added later. Its Tailwind preflight resets apply page-wide. Bundler users can import `dynamic-forms/loader` instead (bare imports, separate CSS).
 
 ## Checklist before finishing
 

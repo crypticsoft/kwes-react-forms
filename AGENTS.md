@@ -6,12 +6,13 @@ Guidance for coding agents working **on this repository**. If you are *using* th
 A React 19 form library: JSON/TS config → Tailwind-styled form using **native HTML validation**, an optional **Standard Schema** (`schema` prop), plain hooks and `FormData`. No form-state library (react-hook-form, TanStack Form…), by decision: a TanStack spike was ~25× larger (25.6 kB vs 1.1 kB gzip) and fought native validation. Do not add one without asking. User-supplied schemas go through the Standard Schema interface only (no schema library is imported for them). **Zod (`zod/mini`) is used internally, only to validate form configs**, and is a runtime dependency (external in the build).
 
 ## Commands
-- `npm run check`: typecheck + lint (Oxlint) + tests + build + `verify-dist` (imports the built `dist/index.js` and fails if any export promised by `index.d.ts` is missing at runtime). Must pass before you finish.
+- `npm run check`: typecheck + lint (Oxlint) + tests + build + `verify-dist` (imports the built `dist/index.js` and fails if any export promised by `index.d.ts` is missing at runtime, and runs the standalone bundle in jsdom). Must pass before you finish.
 - `npm test` (watch), `npm run test:no-watch`, `npm run typecheck`, `npm run lint`, `npm run storybook`.
 - Node ≥ 22.12. TypeScript 7 (native). Vite 8, Vitest 5. Install with plain `npm install` (no `--legacy-peer-deps`).
 - ESLint is intentionally absent: `typescript-eslint` doesn't support TS 7 yet. Use Oxlint.
 
 ## Map
+- `vite.standalone.config.js` builds `dist/standalone/dynamic-forms.js`: a single IIFE with React, zod/mini and the CSS (injected as a `<style>`) inside. `scripts/verify-standalone.mjs` runs it in jsdom (part of `verify-dist`).
 - `src/hooks/useNativeForm.ts`: the engine: native validity → schema → `onSubmit` → `onSuccess`/`onError`.
 - `src/components/Form.tsx`: layout + wiring. `FieldControl.tsx`: built-in field renderers. `FieldShell.tsx`: shared label/help/error + `getNativeProps` (also the public extension API). `classes.ts`: Tailwind class strings.
 - `src/helpers/normalize.ts`: legacy `rules` → native constraints, presets. `configSchema.ts`: the Zod schema of a form config (source of truth). `validateConfig.ts`: runs it and flattens issues to `{ path, message }`, plus cross-field checks (unique names, `sameAs`). `formData.ts`.

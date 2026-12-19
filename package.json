@@ -13,7 +13,8 @@
       "types": "./dist/types.d.ts"
     },
     "./schema": "./schema/form-config.schema.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./standalone": "./dist/standalone/dynamic-forms.js"
   },
   "files": [
     "dist",
@@ -25,7 +26,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json && vite build -c vite.standalone.config.js",
     "lint": "oxlint src --deny-warnings",
     "preview": "vite preview",
     "test": "vitest",
@@ -39,7 +40,7 @@
     "check": "npm run typecheck && npm run lint && vitest run && npm run build && npm run verify-dist",
     "build:schema": "UPDATE_SCHEMA=1 vitest run src/helpers/__tests__/jsonSchema.test.ts",
     "prepare": "npm run build",
-    "verify-dist": "node scripts/verify-dist.mjs"
+    "verify-dist": "node scripts/verify-dist.mjs && node scripts/verify-standalone.mjs"
   },
   "browserslist": {
     "production": [

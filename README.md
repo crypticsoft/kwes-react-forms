@@ -253,20 +253,30 @@ For editors and tools there is a JSON Schema at `schema/form-config.schema.json`
 
 The JSON Schema covers built-in types only; the TypeScript validator also understands registered custom types.
 
-## Script-tag loader
+## Script-tag loader (no bundler)
 
-For pages without a React app:
+For pages without a build step, use the **self-contained bundle**: React, `react-dom`, `zod/mini` and the Tailwind CSS are all inside one file (~280 kB, ~88 kB gzip). No import map, no `<link>`.
 
 ```html
-<script type="module" src="/node_modules/dynamic-forms/dist/entry-loader.js"></script>
-
 <div data-form-id="contact"
      data-location="/forms/contact.json"
      data-action="/api/contact"
      data-presets='[{"source":"pricing-page"}]'></div>
+
+<script src="/node_modules/dynamic-forms/dist/standalone/dynamic-forms.js" defer></script>
 ```
 
-It fetches the config, validates it, and mounts the form. Loader forms submit natively to `data-action`. The module imports `react`, `react-dom` and `zod/mini` as bare specifiers, so load it through a bundler or add an import map for them. The form styles are emitted as `dist/assets/*.css`: link that file too. A fully self-contained script bundle is not provided yet. `data-allow-html="true"` renders the config's `disclaimer` as HTML; only enable it for configs you control.
+It fetches the config, validates it (a bad config renders the error list in place of the form), applies presets and mounts the form into every `[data-form-id]` element. Loader forms submit natively to `data-action` after validation. `data-allow-html="true"` renders the config's `disclaimer` as HTML; only enable it for configs you control.
+
+Forms added later (e.g. after an AJAX navigation) can be mounted explicitly:
+
+```js
+window.DynamicForms.mountForms(document.querySelector('#new-content')); // returns how many it mounted
+```
+
+The styles are injected as one `<style data-dynamic-forms>` tag, so the page's own CSS (and Tailwind, if it has it) is unaffected, but the form's Tailwind preflight resets apply page-wide. If that matters, use the module build below.
+
+Using a bundler instead? Import the module loader `dynamic-forms/loader` (`dist/entry-loader.js`): it keeps `react`, `react-dom` and `zod/mini` as imports so your bundler dedupes them, and the stylesheet is `dist/assets/loader-*.css`.
 
 ## Migrating from the kwesforms version
 
