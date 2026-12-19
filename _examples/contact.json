@@ -1,0 +1,30 @@
+{
+  "title": "Contact us",
+  "subTitle": "We usually reply within one business day.",
+  "submission": {
+    "button": "Send message",
+    "success": "Thanks! We'll be in touch.",
+    "error": "Something went wrong. Please try again."
+  },
+  "disclaimer": "We only use your details to reply to this message.",
+  "fields": [
+    {
+      "group": [
+        { "size": 6, "field": { "type": "text", "name": "first_name", "label": "First name", "required": true, "minLength": 2, "autoComplete": "given-name" } },
+        { "size": 6, "field": { "type": "text", "name": "last_name", "label": "Last name", "required": true, "autoComplete": "family-name" } }
+      ]
+    },
+    { "type": "email", "name": "email", "label": "Email", "required": true, "autoComplete": "email", "placeholder": "you@example.com" },
+    {
+      "group": [
+        { "size": 6, "field": { "type": "tel", "name": "phone", "label": "Phone", "pattern": "[0-9+\\(\\)\\- ]{7,}", "help": "Optional. Digits, spaces, + ( ) -" } },
+        { "size": 6, "field": { "type": "select", "name": "topic", "label": "Topic", "required": true, "defaultOption": { "Select one": "" }, "options": { "Sales": "sales", "Support": "support", "Other": "other" } } }
+      ]
+    },
+    { "type": "radio", "name": "contact_via", "label": "Preferred contact method", "required": true, "defaultValue": "email", "options": { "Email": "email", "Phone": "phone" } },
+    { "type": "textarea", "name": "message", "label": "Message", "required": true, "minLength": 10, "maxLength": 1000, "rows": 5 },
+    { "type": "checkboxGroup", "name": "interests", "label": "Keep me posted about", "options": { "Product news": "news", "Events": "events" } },
+    { "type": "checkbox", "name": "terms", "label": "I agree to be contacted about this request", "required": true },
+    { "type": "hidden", "name": "source", "label": "", "defaultValue": "website" }
+  ]
+}

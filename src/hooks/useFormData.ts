@@ -1,37 +1,19 @@
-import * as React from 'react';
-import { setDefaultValues } from '../helpers/setDefaultValues';
+import { useEffect, useState } from 'react';
+import type { FormConfig } from '../types';
 
-export default function useFormData({ formId, location, presets }: { formId?: string, location: string, presets?: string }) {
-  const [formData, setFormData] = React.useState({});
-  const [isLoading, setLoading] = React.useState(true);
+/** Fetch a JSON form config. Errors are returned (not thrown inside an effect) so an error boundary/UI can show them. */
+export default function useFormData(location: string) {
+  const [config, setConfig] = useState<FormConfig | null>(null);
+  const [error, setError] = useState<Error | null>(null);
 
-  // todo: when a user updates the form state, save the fields to localStorage
-  // when the visitor returns, it should check for the saved field data as "presets"  
-  React.useEffect(() => {
-    // Callback function to execute when mutations are observed
-    async function getData() {
-      try {
-        const response = await fetch(location);
-        const result = await response.json();
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(location, { signal: controller.signal })
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() as Promise<FormConfig>; })
+      .then(setConfig)
+      .catch((e: Error) => { if (e.name !== 'AbortError') setError(new Error(`Unable to fetch the form resource ${location}: ${e.message}`)); });
+    return () => controller.abort();
+  }, [location]);
 
-        if (presets) {
-          const presetJSON = JSON.parse(presets);
-          const resultValues = setDefaultValues(result, presetJSON);
-          setFormData(resultValues);
-        } else {
-          setFormData(result);
-        }
-
-        localStorage?.setItem(result.id, JSON.stringify(result));
-        setLoading(false);
-
-      } catch (error) {
-        throw new Error(`Unable to fetch the form resource ${location}`);
-      }
-    }
-
-    if (isLoading) getData();
-  }, [isLoading, location, presets]);
-
-  return { formId, formData, isLoading };
+  return { config, error, isLoading: !config && !error };
 }

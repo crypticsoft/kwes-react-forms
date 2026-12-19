@@ -1,7 +1,10 @@
-// lib/main.ts
-import Form from "@/components/Form";
-// import App from "./App";
-
-// export { Form }
-export default Form;
-
+export { default as Form } from './components/Form';
+export type { FormProps } from './components/Form';
+export { useNativeForm } from './hooks/useNativeForm';
+export { normalizeConfig, rulesToConstraints, applyPresets } from './helpers/normalize';
+export type * from './types';
+export { FieldShell, getNativeProps } from './components/FieldShell';
+export type { FieldRenderProps, FieldRegistry } from './components/FieldShell';
+export * as fieldClasses from './components/classes';
+export { validateConfig, assertValidConfig, configSchema, formatIssues, ConfigError, BUILT_IN_TYPES } from './helpers/validateConfig';
+export type { ConfigIssue, ValidateOptions } from './helpers/validateConfig';

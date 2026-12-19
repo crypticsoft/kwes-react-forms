@@ -1,9 +1,9 @@
 {
   "compilerOptions": {
-    "target": "es6",
+    "target": "es2022",
     "module": "esnext",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "jsx": "react",
+    "jsx": "react-jsx",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -14,7 +14,7 @@
     "noImplicitReturns": true,
     "noImplicitThis": true,
     "alwaysStrict": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
@@ -24,9 +24,7 @@
     "preserveConstEnums": true,
     "sourceMap": true,
     "declaration": true,
-    "outDir": "./dist",
-    "rootDir": "./src",
-    "typeRoots": ["./node_modules/@types", "./src/types"],
+    "types": ["vitest/globals"],
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "paths": {
@@ -34,8 +32,6 @@
     }
   },
 
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist"],
-
-  "types": ["vitest/globals"],
+  "include": ["src/**/*", "_examples/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
 }
