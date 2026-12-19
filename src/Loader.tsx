@@ -1,8 +1,8 @@
-import React from 'react';
+import type React from 'react';
 import ContentLoader from 'react-content-loader';
 // import useElementOnScreen from './hooks/useElementObserver';
 
-const Loader = (props) => {
+const Loader = (props: React.ComponentProps<typeof ContentLoader>) => {
   // const [ containerRef, isVisible ] = useElementOnScreen({
   //   root: null,
   //   rootMargin: '0px',

@@ -1,11 +1,8 @@
 // src/setupTests.js
-import { expect, afterEach, afterAll, beforeAll } from 'vitest';
-import { server } from './mocks/server.js';
-import matchers from '@testing-library/jest-dom/matchers';
+import { afterEach, afterAll, beforeAll } from 'vitest';
+import { server } from './mocks/server';
 import { cleanup } from '@testing-library/react';
 
-// extends Vitest's expect method with methods from react-testing-library
-expect.extend(matchers);
 
 // Establish API mocking before all tests.
 

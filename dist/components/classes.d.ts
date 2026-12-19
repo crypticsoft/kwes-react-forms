@@ -1,0 +1,10 @@
+export declare const cx: (...parts: (string | false | null | undefined)[]) => string;
+export declare const control: string;
+export declare const label = "block text-sm font-semibold text-gray-800";
+export declare const required = "after:ml-1 after:text-gray-500 after:content-['*']";
+export declare const help = "mt-1 text-xs text-gray-500";
+export declare const errorText = "mt-1 text-xs text-red-600";
+export declare const checkLabel = "flex items-center gap-2 text-sm text-gray-800";
+export declare const checkInput = "h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500";
+export declare const button: string;
+export declare const SPAN: Record<number, string>;

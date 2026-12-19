@@ -30,3 +30,5 @@ build/
 
 storybook-static/
 build-storybook.log
+
+.tsbuildinfo

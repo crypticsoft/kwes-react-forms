@@ -1,0 +1,18 @@
+# dynamic-forms
+
+> React 19 form library: render a form from a JSON/TS config. Native HTML validation first, optional Standard Schema (Zod, Valibot, ArkType…) second, uncontrolled inputs read with FormData, Tailwind CSS styling. Custom field types are registered by `type`; configs are validated with readable errors and a JSON Schema.
+
+## Start here
+- [Agent skill: how to create, validate and extend forms](skills/dynamic-forms/SKILL.md): config reference, validation model, submit hooks, custom fields, testing
+- [README](README.md): install, Tailwind setup, field types, props, migration from kwesforms
+- [Example config](_examples/contact.json) and [its Zod schema](_examples/contact.schema.ts): native constraints plus cross-field rules and typed output
+
+## Reference
+- [JSON Schema for form configs](schema/form-config.schema.json): generated from the Zod schema; editor autocomplete and machine validation (`$schema`)
+- [Config types](src/types.ts): `FormConfig`, field interfaces, `CustomFields` augmentation point
+- [Config schema (Zod)](src/helpers/configSchema.ts) and [validator](src/helpers/validateConfig.ts): `validateConfig`, `assertValidConfig`, `configSchema`
+- [Form engine hook](src/hooks/useNativeForm.ts): `useNativeForm` for custom markup
+- [Field shell and helpers for custom fields](src/components/FieldShell.tsx): `FieldShell`, `getNativeProps`
+
+## Contributing
+- [AGENTS.md](AGENTS.md): commands, repository map, rules, checklist for adding a built-in field type

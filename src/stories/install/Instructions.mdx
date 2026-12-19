@@ -1,24 +1,39 @@
 {/* Instructions.mdx */}
 
-import { Meta } from '@storybook/blocks';
-import { default as FormStories } from '../Form.stories.jsx';
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FormStories from '../Form.stories';
 
 <Meta title="Installation" of={FormStories} />
 
 # Installation
 
-## HTML Installation
-Install the script tag (preferrably in the `<head>` of the document):
-```
-<script type="module" src="./dist/index.js" />
+## React
+
+```tsx
+import { Form } from 'your-package';
+
+<Form config={config} schema={schema} onSubmit={async (values) => { /* … */ }} />
 ```
 
-Then, add the following HTML tag where you want the form to be displayed:
+- Native constraints (`required`, `minLength`, `pattern`, `type=email`) are checked by the browser first.
+- An optional [Standard Schema](https://standardschema.dev) (`schema`) runs afterwards.
+- Without `onSubmit`, the form submits natively to `action`.
+
+## Tailwind
+
+Add the package to your Tailwind sources so its utilities are generated:
+
+```css
+@import 'tailwindcss';
+@source '../node_modules/your-package/dist';
 ```
-    <div
-        data-id="L6C4A1tTGJgxfefI6vtX"
-        data-location="dist/form09.json"
-    ></div>
+
+## HTML (script tag)
+
+```html
+<script type="module" src="./dist/entry-loader.js"></script>
+
+<div data-form-id="contact" data-location="/forms/contact.json" data-action="/api/contact"></div>
 ```
-Please note: You will replace the `data-id` attribute with your Kwesforms form ID.
-The JSON endpoint `data-location` will also need to be updated.
+
+Optional attributes: `data-presets` (JSON `[{"name":"value"}]`), `data-allow-html="true"` (render the disclaimer as trusted HTML).
